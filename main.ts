@@ -7,7 +7,8 @@ const line =
   "I set 14 phone reminders, bought your cake on Tuesday, and ate it Thursday — so technically I celebrated early, just without you.";
 
 const chars = [...line].length;
-if (chars < 1 || chars > 200 || line.includes("\n")) {
+const oneLine = !/[\r\n]/.test(line) && line.trim() === line;
+if (chars < 1 || chars > 200 || !oneLine) {
   throw new Error(`entry is ${chars} chars, outside the 1-200 one-line gate`);
 }
 
